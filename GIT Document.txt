@@ -1,0 +1,34 @@
+Phase 1: Global Configuration — git config, line endings (CRLF/LF), init.defaultBranch, pull.rebase, fetch.prune.
+1.1 Set identity
+git config --global user.name "Your Name"
+git config --global user.email "your-github-email@example.com"
+
+1.2 Set defaults
+git config --global init.defaultBranch Main -> This setting applies when create new repository using git init. It tells Git what to name first branch automatically.
+git config --global core.autocrlf true -> Prevents Windows(CRLF) vs.Linux/macOS(LF) line-ending conflicts. pressing Enter in a code file editor inserts invisible "end of line" character. If you edit a file on Windows without this setting, Windows might silently convert every single line ending from LF to CRLF. When we run git diff, Git will think we modified all 500 lines of the file even though we only changed 1 word. What true does: On Windows, core.autocrlf true tells Git: "Convert line endings to LF when committing to the repository and convert them back to CRLF when checking files out onto Windows disk.
+git config --global pull.rebase false -> if true then replays branch's commits on top of another branch's latest commit, creating a clean, linear history without extra merge commits. False bcz It ensures every integration of changes is recorded with a merge commit, providing a clear, factual record of when and how branches were combined
+git config --global fetch.prune true -> Automatically cleans up deleted remote branches locally whenever you fetch.
+
+1.3 Verify config
+git config --list --show-origin
+
+Phase 2: Clean Slate & Repository Setup — Deleting the old local folder, git clone vs. git init, git remote, and inspecting .git.
+rmdir /s /q myFolder -> delete folder in windows
+rm -rf myFolder -> delete folder in linux
+git clone https://github.com/SagarGupta00/Playwright.git -> Clone repo in local
+git init -> is used to initialize a new Git repository in the current directory takes same name as a folder name just add .git folder
+git remote -v -> confirm Fetch and Push point url
+git fetch origin -> connects to GitHub (origin) and downloads any new commits, branches, or tags into hidden .git folder without changing any files in workspace or modifying local branches. It is completely safe to run at any time because it never overwrites work.
+git switch feature/local -> [checkout is depricated and latest is switch] Git sees remotes/origin/feature/local and automatically creates a local feature/local branch linked to it
+git branch -> only shows branches stored locally
+git branch -a -> shows all local and remote tracking branches. 
+	* Master -> local branch that we can edit and commit to. The * means it is currently active in our folder.
+	remotes/origin/HEAD -> origin/Master A pointer telling our local Git which branch is marked as the Default Branch on GitHub (Master). That is how git clone knew to check out Master automatically instead of feature/local
+	remotes/origin/Master -> A read-only local bookmark recording where Master is on GitHub the last time we ran clone or fetch. we never edit this directly.
+	remotes/origin/feature/local -> A read-only local bookmark of our feature/local branch on GitHub. we do not have a local feature/local branch git clone only creates a local copy of the default branch.
+git branch -vv -> Shows both local branches (Master and feature/local) along with [origin/Master] and [origin/feature/local] in blue, proving each local branch is now tracking its GitHub counterpart.
+
+Phase 3: 
+git status -> Full detailed view (shows untracked files, unstaged changes, and staged changes in separate sections).
+
+
