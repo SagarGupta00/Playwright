@@ -1,0 +1,51 @@
+Playwright with TypeScript
+Install Node JS
+Install Playwright
+
+npm init playwright@latest			== install playwright
+npm playwright --version			== version check
+
+NPX is a node package executor			== for execution
+NPM is a node package manager			== for installation purpose
+like JDK and JRE
+
+In playwright.config.ts				== specify the test folder in to dertermine the runnable code e.g. testDir: ./tests
+
+Test and Expect are the build in functions need to import before any testcases
+import {test, expect} from "@playwright/test";
+
+test("first_test",()=> {	
+})						== syntax to write a test	
+
+in test we have to specify the fixer inside the curly braces, fixers are nothing but global variable
+example of fixers are - page, browser
+
+if we dont specify the browser by default it will launch for all the browser configured in config file
+let to define datatype
+sync is wait till current step complete then second step will be executed
+and async is dont wait for step 1 and execurte step 2
+for every async step it will return a promise then we have to add await
+without the async keyword in arrow function, no use of await
+when the promise we must use await to make the current task wait till previous step completed, whenever we use promise the next step must contain await.
+
+npx playwright test				== To run the test (it will run all the test present in the test folder)
+npx playwright test testname.spec.ts		== To run specefic test				
+npx playwright test testname.spec.ts secondtest.sepc.ts		== To run multiple test				
+npx playwright test testname.spec.ts -- project=chromium		== To run test on specefic browser or comment the others in config file
+npx playwright test -g "testname"		== To run test based on like test name
+npx playwright test --ui 			== To open UI of the playwright (it captured a lot of info of page (console,network,code,logs,error,etc))
+npx playwright test testname.spec.ts --debug	== To debug the test				
+npx playwright test testname.spec.ts --last-failed	== To run the failed test				
+
+
+by default playwright will follow headless mode
+worker means one single browser instance
+
+npx playwright test --headed 			== to run in headed mode
+
+npx playwright show-report 			== to get the HTML report 
+report in test-results folder will be in json
+
+
+
+

@@ -63,7 +63,13 @@ export default defineConfig({
     /* Test against branded browsers. */
     {
       name: 'Microsoft Edge',
-      use: { ...devices['Desktop Edge'], channel: 'msedge' },
+      use: {
+        ...devices['Desktop Edge'],
+        channel: 'msedge',
+        launchOptions: {
+          args: ['--start-maximized'],
+        },
+      },
     },
     // {
     //   name: 'Google Chrome',
